@@ -1,25 +1,97 @@
-# git/Klabacher <---> Full-Stack Developer júnior focado em automação, scraping e AI aplicada
+# klabacher.github.io — João Klabacher
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/joaovitorklabacher/)  
-[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/) [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)  
-[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/) [![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org/) [![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)  
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/) [![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)](https://redis.io/) [![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)  
-[![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://www.kernel.org/) [![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)](https://github.com/features/actions)
+Personal landing page for João Klabacher: front-end developer (TypeScript/React)
+and Psychology student selling hand-coded landing pages for therapists and
+clinics on Fiverr (Basic US$ 50 · Practice US$ 90 · Complete US$ 150,
+delivered as ready-to-host files).
 
-[![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=klabacher&layout=compact&theme=radical)](https://github.com/klabacher)
+Live (once deployed): https://klabacher.github.io/
 
-<!-- [![GitHub stats](https://github-readme-stats.vercel.app/api?username=klabacher&show_icons=true&theme=radical)](https://github.com/klabacher) -->
+## Highlights
 
-## Olá — sou desenvolvedor júnior baseado em São Paulo, Brasil. Trabalho com automação de processos, engenharia de dados e integração de APIs, e estou em uma trajetória de aprendizado contínuo em AI/ML. Gosto de estruturar backends robustos, construir integrações confiáveis e transformar dados em workflows executáveis.
+- **Trilingual EN / ES / PT-BR** with an instant language switcher in the
+  header. Choice persists in `localStorage` (`klabacher-lang`); first visit
+  follows `navigator.language`; `?lang=en|es|pt` forces a language (handy
+  for sharing a link already in the reader's language). `<html lang>`, page
+  title and meta description switch too.
+- **Creative, editorial design** — cream / deep green / amber palette,
+  Fraunces + Inter, hand-drawn inline SVG illustration, rotating seal,
+  keyword marquee, organic wave dividers, grain texture, dotted patterns,
+  asymmetric demo/package cards. No page-builder look, no purple gradients.
+- **Conversion-first structure** — dual hero CTA, credibility strip
+  (microsoft/WSL, 31k+ extension downloads, Psychology 7th semester),
+  large live-demo cards, highlighted middle package, honest
+  included/not-included block, 4-step process, FAQ, strong final CTA.
+- **SEO** — per-language title/description, canonical, hreflang alternates,
+  Open Graph/Twitter cards, JSON-LD (`Person` + `ProfessionalService` with
+  the three offers), `sitemap.xml`, `robots.txt`, inline SVG favicon.
+- **Accessible & light** — semantic landmarks, single `h1`, visible focus,
+  AA contrast, `prefers-reduced-motion` disables animation/marquee,
+  mobile-first responsive with a functional mobile menu.
 
-## Contato
+## Stack
 
-- Portfolio / site: https://klabacher.github.io
-- LinkedIn: https://www.linkedin.com/in/joaovitorklabacher/
-- GitHub: https://github.com/klabacher
+Plain HTML/CSS/JS in a single `index.html`. No build step, no framework.
+Only external dependency: Google Fonts (Fraunces + Inter).
 
-Aberto a colaborações técnicas e projetos abertos — envie um PR, abra uma issue ou me contate pelo LinkedIn.
+## Structure
 
----
+```
+site-klabacher/
+├── index.html          # the whole site (CSS + JS + i18n inline)
+├── assets/
+│   ├── demo-psicologa.png   # thumbnail — psychotherapy demo
+│   ├── demo-clinica.png     # thumbnail — nutrition clinic demo
+│   └── og-cover.png         # social preview image
+├── sitemap.xml
+├── robots.txt
+└── README.md
+```
 
-> Nota: este README apresenta minha trajetória como júnior em crescimento — combina entrega prática com curiosidade por ML/AI. Não inclua credenciais ou detalhes sensíveis de projetos privados.
+The two concept demos live in their own repositories and are linked, not
+copied:
+
+- https://klabacher.github.io/demofiverr-psicologa/
+- https://klabacher.github.io/demofiverr-clinica/
+
+## Run locally
+
+```bash
+cd site-klabacher
+python3 -m http.server 8000
+# open http://localhost:8000  (try ?lang=pt or ?lang=es)
+```
+
+## How i18n works
+
+All copy lives in one `I18N` dictionary at the bottom of `index.html`, with
+identical keys for `en`, `es` and `pt`. Elements opt in via attributes:
+
+- `data-i18n="key"` — sets `innerHTML` (allows `<em>`, `<strong>`, …)
+- `data-i18n-alt="key"` — sets `alt`
+- `data-i18n-aria="key"` — sets `aria-label`
+
+`meta_title`, `meta_desc` and `marquee` (pipe-separated words) are applied
+specially. To add a string: add the key to **all three** languages, then
+reference it in the markup. Proper nouns (TypeScript, React, GitHub, plan
+names Starter/Practice/Complete) intentionally stay untranslated.
+
+## Deploy (GitHub Pages)
+
+This folder is meant to be the root of the `klabacher.github.io` repository:
+
+```bash
+git init && git add . && git commit -m "site: trilingual landing page"
+git branch -M main
+git remote add origin https://github.com/klabacher/klabacher.github.io.git
+git push -u origin main
+# then: repo Settings → Pages → Deploy from branch → main / (root)
+```
+
+## TODO
+
+- [ ] Replace the Fiverr "coming soon" `href="#"` with the real gig URL
+      (marked `<!-- TODO João: ... -->` in `index.html`).
+- [ ] Replace the email "coming soon" `href="#"` with a public `mailto:`.
+- [ ] After the first reviews, revisit package prices (see the Fiverr
+      strategy notes) and update the JSON-LD offers to match.
