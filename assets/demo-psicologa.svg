@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 769">
+<rect width="1280" height="769" fill="#f6f1e7"/>
+<circle cx="1120" cy="90" r="190" fill="#c96f4a" opacity=".18"/>
+<circle cx="90" cy="700" r="150" fill="#c96f4a" opacity=".14"/>
+<path d="M760 640 V300 a180 180 0 0 1 360 0 V640 Z" fill="#b9c8b4"/>
+<path d="M800 640 V320 a140 140 0 0 1 280 0 V640" fill="none" stroke="#f6f1e7" stroke-width="6" opacity=".7"/>
+<circle cx="940" cy="430" r="54" fill="#c96f4a"/>
+<path d="M850 640 q90-120 180 0" fill="none" stroke="#23403a" stroke-width="10" stroke-linecap="round"/>
+<rect x="90" y="110" width="210" height="40" rx="20" fill="#c96f4a"/>
+<text x="195" y="137" font-family="Georgia,serif" font-size="21" letter-spacing="3" fill="#f6f1e7" text-anchor="middle">LIVE DEMO</text>
+<text x="90" y="300" font-family="Georgia,serif" font-size="86" fill="#23403a">Marina Alves</text>
+<text x="92" y="372" font-family="Helvetica,Arial,sans-serif" font-size="34" fill="#23403a" opacity=".75">Psychotherapy · concept demo</text>
+<path d="M92 440 q120 26 240 0 t240 0" fill="none" stroke="#c96f4a" stroke-width="7" stroke-linecap="round"/>
+<rect x="90" y="510" width="300" height="64" rx="32" fill="#23403a"/>
+<text x="240" y="551" font-family="Helvetica,Arial,sans-serif" font-size="26" fill="#f6f1e7" text-anchor="middle">Open demo →</text>
+</svg>
